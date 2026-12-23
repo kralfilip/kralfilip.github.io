@@ -1,0 +1,99 @@
+.tool-hero {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  background: var(--tint);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.tool-hero p:last-child, .tool-card p:last-child, .tool-cta p:last-child { margin-bottom: 0; }
+.tool-hero p:not(.eyebrow) { max-width: 65ch; }
+.tool-jump { margin-top: 0.75rem; }
+.tool-grid, .tool-stack { display: grid; gap: 1rem; margin-top: 1rem; }
+.tool-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); }
+
+.tool-card {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: white;
+}
+
+.tool-card h2 { font-size: clamp(1.3rem, 3vw, 1.6rem); }
+.tool-card h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+.tool-card section { scroll-margin-top: 1rem; }
+.tool-copy { color: #43544a; font-size: 0.9rem; }
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.field { display: grid; gap: 0.2rem; min-width: 0; font-size: 0.9rem; font-weight: 650; }
+.field-wide { grid-column: 1 / -1; }
+.tool fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.tool legend { padding: 0; margin-bottom: 0.5rem; font-weight: 650; }
+.tool fieldset + fieldset { margin-top: 1rem; }
+
+.field :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid #82988b;
+  border-radius: 0.35rem;
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.tool :is(button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.tool button {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.35rem;
+  background: var(--accent);
+  color: white;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.tool button.secondary { background: white; color: var(--accent); }
+.tool button:disabled { opacity: 0.57; cursor: default; }
+.tool button:not(:disabled):hover { box-shadow: inset 0 0 0 2px currentColor; }
+.tool input[type="checkbox"], .tool progress { accent-color: var(--accent); }
+.check-option { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; }
+
+.tool-result {
+  display: block;
+  margin-top: 0.85rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.35rem;
+  background: var(--tint);
+}
+.tool-result strong { color: var(--accent); }
+.tool-result[data-error] { background: #fbeee8; color: #792f1b; }
+.tool-note { margin-top: 0.85rem; }
+.tool-cta { margin-top: 1rem; }
+.tool-cta strong { color: var(--accent); }
+.tool-faq details { padding: 0.65rem 0; border-bottom: 1px solid var(--border); }
+.tool-faq details:last-child { border-bottom: 0; }
+.tool-faq summary { cursor: pointer; font-weight: 650; color: var(--accent); }
+.tool-faq details p { margin-top: 0.45rem; }
+.tool-footer { padding: 1rem 0 1.5rem; border-top: 1px solid var(--border); }
+
+.timer-presets { margin-top: 0.5rem; }
+.tool .timer-presets button[aria-pressed="true"] { background: var(--tint); box-shadow: inset 0 0 0 1px var(--accent); }
+.timer-face { margin-top: 1rem; }
+.timer-count { color: var(--accent); font-size: clamp(3rem, 10vw, 4.25rem); font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1; }
+.timer-face progress { display: block; width: 100%; margin: 0.65rem 0 0.4rem; }

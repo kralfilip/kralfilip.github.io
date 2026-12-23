@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Printable Senior Pet Medication &amp; Symptom Log | CareWhisk</title>
+  <meta name="description" content="Make a free printable 30-day medication and symptom log for senior pets or pets with chronic conditions. Add doses and schedules, then print or save as PDF.">
+  <link rel="canonical" href="https://kralfilip.github.io/carewhisk/tools/pet-med-log/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="kralfilip studio">
+  <meta property="og:title" content="Printable Senior Pet Medication &amp; Symptom Log | CareWhisk">
+  <meta property="og:description" content="Make a free 30-day log of your pet’s medications, doses, and symptoms. Print it or save it as a PDF for your vet.">
+  <meta property="og:url" content="https://kralfilip.github.io/carewhisk/tools/pet-med-log/">
+  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../../tools.css">
+  <link rel="stylesheet" href="printable.css">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"How do I save my pet medication log as a PDF?","acceptedAnswer":{"@type":"Answer","text":"Select Print / Save as PDF and choose Save as PDF in your browser’s print dialog. The export includes the 30-day log, not the editing form."}},
+      {"@type":"Question","name":"Does this tool store or send my pet’s information?","acceptedAnswer":{"@type":"Answer","text":"No. Entries stay in this open browser page and are not saved when you close or reload it. Keep printed or exported copies somewhere private."}},
+      {"@type":"Question","name":"Can I use the log for medicines given as needed?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose As needed, and write the actual dose and time in the daily notes if given. The log records your vet’s instructions; it does not recommend doses or schedules."}}
+    ]
+  }
+  </script>
+  <script src="pet-log.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="layout tool">
+    <header class="masthead screen-only">
+      <a class="brand" href="../../../">kralfilip studio</a>
+      <nav aria-label="CareWhisk pages">
+        <ul class="links">
+          <li><a href="../../privacy/">Privacy Policy</a></li>
+          <li><a href="../../terms/">Terms of Use</a></li>
+          <li><a href="../../support/">Support</a></li>
+          <li><a href="./" aria-current="page">Pet medication log</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="tool-hero screen-only">
+        <p class="eyebrow">CareWhisk · Free printable for senior &amp; chronic pet care</p>
+        <h1>Printable Pet Medication &amp; Symptom Log</h1>
+        <p>Make a 30-day record to share with your vet. Add your pet and their existing care instructions, then print weekly sheets for doses, symptoms, and notes.</p>
+        <nav class="tool-jump" aria-label="On this page">
+          <ul class="links"><li><a href="#customize">Customize</a></li><li><a href="#preview">Print preview</a></li><li><a href="#faq">FAQ</a></li></ul>
+        </nav>
+      </div>
+      <div class="tool-stack">
+        <section class="tool-card screen-only" id="customize">
+          <h2>Customize your 30-day log</h2>
+          <p class="tool-copy">Only add what you want on the printout. Nothing is uploaded or saved by this page.</p>
+          <form id="pet-form" autocomplete="off">
+            <fieldset>
+              <legend>Pet details</legend>
+              <div class="fields">
+                <label class="field">Pet name<input id="pet-name" maxlength="50" placeholder="e.g. Miso"></label>
+                <label class="field">Species<input id="species" maxlength="35" placeholder="e.g. Cat"></label>
+                <label class="field">Weight (with unit)<input id="weight" maxlength="25" placeholder="e.g. 4.2 kg"></label>
+                <label class="field">Start date<input id="start-date" type="date" min="1900-01-01" max="9999-12-02" required></label>
+                <label class="field field-wide">Vet contact (optional)<input id="vet" maxlength="100" placeholder="Clinic name and phone number"></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Medications</legend>
+              <p id="med-help" class="tool-copy">Copy your vet’s instructions. For custom schedules, enter up to six times separated by commas to create one checkbox per time.</p>
+              <div id="medications"></div>
+              <div class="actions">
+                <button type="button" id="add-med">Add medication</button>
+                <button type="button" class="secondary" id="load-sample">Load Sample</button>
+              </div>
+              <p class="tool-copy tool-note" id="editor-status" role="status"></p>
+            </fieldset>
+          </form>
+          <noscript><p class="tool-note">Enable JavaScript to generate and print the log.</p></noscript>
+        </section>
+        <section class="tool-card log-preview" id="preview">
+          <div class="screen-only preview-toolbar">
+            <div><h2>Print preview</h2><p class="tool-copy">30 days · Check off doses and add notes on the printed sheets.</p></div>
+            <button type="button" id="print-log" disabled>Print / Save as PDF</button>
+          </div>
+          <div id="log"></div>
+        </section>
+        <section class="tool-card tool-faq screen-only" id="faq">
+          <h2>Pet medication log FAQ</h2>
+          <details><summary>How do I save my pet medication log as a PDF?</summary><p>Select Print / Save as PDF and choose Save as PDF in your browser’s print dialog. The export includes the 30-day log, not the editing form.</p></details>
+          <details><summary>Does this tool store or send my pet’s information?</summary><p>No. Entries stay in this open browser page and are not saved when you close or reload it. Keep printed or exported copies somewhere private.</p></details>
+          <details><summary>Can I use the log for medicines given as needed?</summary><p>Yes. Choose As needed, and write the actual dose and time in the daily notes if given. The log records your vet’s instructions; it does not recommend doses or schedules.</p></details>
+        </section>
+      </div>
+      <aside class="card tool-cta screen-only" aria-label="CareWhisk App Store">
+        <p><strong>Search CareWhisk on the App Store</strong> · Free to try · 100% offline · No account needed</p>
+      </aside>
+    </main>
+    <footer class="tool-footer screen-only"><a href="../../../">kralfilip studio</a> · <a href="../../support/">CareWhisk support</a></footer>
+  </div>
+  <template id="med-template">
+    <div class="med-row">
+      <div class="med-heading"><h3></h3><button class="secondary remove-med" type="button">Remove</button></div>
+      <div class="fields">
+        <label class="field">Medication name<input data-field="name" maxlength="50" placeholder="Name on the label"></label>
+        <label class="field">Dose<input data-field="dose" maxlength="45" placeholder="Your vet’s instructions"></label>
+        <label class="field">Schedule
+          <select data-field="schedule">
+            <option value="am">AM</option>
+            <option value="pm">PM</option>
+            <option value="twice">AM &amp; PM</option>
+            <option value="eight">Every 8 hours</option>
+            <option value="needed">As needed</option>
+            <option value="custom">Custom times</option>
+          </select>
+        </label>
+        <label class="field custom-times" hidden>Custom times<input data-field="times" maxlength="85" placeholder="e.g. 7 AM, 3 PM, 11 PM" aria-describedby="med-help"></label>
+        <label class="field field-wide">Medication notes (optional)<input data-field="notes" maxlength="100" placeholder="e.g. With food, if directed"></label>
+      </div>
+    </div>
+  </template>
+</body>
+</html>

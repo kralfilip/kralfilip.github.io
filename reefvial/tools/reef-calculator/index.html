@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reef Dosing Calculator, Water Changes &amp; Test Kit Timers | ReefVial</title>
+  <meta name="description" content="Calculate reef alkalinity, calcium and magnesium doses, plan water changes and salinity, and time API, Salifert and Hanna tests in one free tool.">
+  <link rel="canonical" href="https://kralfilip.github.io/reefvial/tools/reef-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="kralfilip studio">
+  <meta property="og:title" content="Reef Dosing Calculator, Water Changes &amp; Test Kit Timers | ReefVial">
+  <meta property="og:description" content="Calculate reef doses, plan a water change, and time API, Salifert and Hanna tests.">
+  <meta property="og:url" content="https://kralfilip.github.io/reefvial/tools/reef-calculator/">
+  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../../tools.css">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"What tank volume should I enter?","acceptedAnswer":{"@type":"Answer","text":"Use your system’s actual circulating water volume. Include water in the sump and subtract displacement from rock, sand, and equipment instead of using the tank’s advertised capacity."}},
+      {"@type":"Question","name":"Can I add the entire calculated reef dose at once?","acceptedAnswer":{"@type":"Answer","text":"Not necessarily. Follow your product’s maximum daily dose and adjustment limits, split doses when needed, and retest before dosing again."}},
+      {"@type":"Question","name":"Why might my test kit use a different countdown?","acceptedAnswer":{"@type":"Answer","text":"Presets cover specific wait steps, not the full procedure. Check the model, reagent instructions, and timing in your own kit before starting."}}
+    ]
+  }
+  </script>
+  <script src="calculator.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="layout reef tool">
+    <header class="masthead">
+      <a class="brand" href="../../../">kralfilip studio</a>
+      <nav aria-label="ReefVial pages">
+        <ul class="links">
+          <li><a href="../../privacy/">Privacy Policy</a></li>
+          <li><a href="../../terms/">Terms of Use</a></li>
+          <li><a href="../../support/">Support</a></li>
+          <li><a href="./" aria-current="page">Reef calculator</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="tool-hero">
+        <p class="eyebrow">ReefVial · Free reefkeeping tool</p>
+        <h1>Reef Dosing, Water-Change &amp; Test-Kit Timer</h1>
+        <p>Plan an alkalinity, calcium, or magnesium adjustment, see what a water change will do, and time your test kit. Calculations stay in this browser.</p>
+        <nav class="tool-jump" aria-label="On this page">
+          <ul class="links">
+            <li><a href="#dosing">Dosing</a></li><li><a href="#water-change">Water change</a></li><li><a href="#test-timer">Test-kit timer</a></li><li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="tool-grid">
+        <section class="tool-card" id="dosing">
+          <h2>Reef dosing calculator</h2>
+          <p class="tool-copy">Use the actual circulating water volume, not the tank’s advertised size.</p>
+          <form id="dose-form" novalidate>
+            <div class="fields">
+              <label class="field">Net water volume<input id="dose-volume" type="number" step="any" min="0" placeholder="50"></label>
+              <label class="field">Volume unit<select id="dose-unit"><option value="gal">US gallons</option><option value="l">Liters</option></select></label>
+              <label class="field">Parameter<select id="parameter"><option value="alk">Alkalinity (dKH)</option><option value="ca">Calcium (ppm)</option><option value="mg">Magnesium (ppm)</option></select></label>
+              <label class="field">Liquid supplement<select id="supplement"></select></label>
+              <label class="field"><span id="current-label">Current (dKH)</span><input id="dose-current" type="number" step="any" min="0"></label>
+              <label class="field"><span id="target-label">Target (dKH)</span><input id="dose-target" type="number" step="any" min="0"></label>
+            </div>
+            <fieldset>
+              <legend>Product strength</legend>
+              <p class="tool-copy" id="strength-note">Enter the liquid label’s dosing example.</p>
+              <div class="fields">
+                <label class="field">Label dose (mL)<input id="label-dose" type="number" step="any" min="0" aria-describedby="strength-note"></label>
+                <label class="field">For this volume<input id="label-volume" type="number" step="any" min="0" aria-describedby="strength-note"></label>
+                <label class="field">Label volume unit<select id="label-unit"><option value="gal">US gallons</option><option value="l">Liters</option></select></label>
+                <label class="field"><span id="raise-label">Raises by (dKH)</span><input id="label-raise" type="number" step="any" min="0" aria-describedby="strength-note"></label>
+                <label class="field field-wide">Label maximum for your tank (mL/day, optional)<input id="dose-cap" type="number" step="any" min="0"></label>
+              </div>
+            </fieldset>
+            <div class="actions"><button type="submit">Calculate dose</button></div>
+            <output class="tool-result" id="dose-result" role="status">Enter readings and product strength to estimate the total dose.</output>
+          </form>
+          <p class="tool-copy tool-note"><strong>Maximum daily dose:</strong> There is no universal cap. Check your exact label, use the more conservative of its daily dose and parameter-change limits, and retest before the next dose. Never use a dry-powder rate here.</p>
+          <p class="tool-copy">Manufacturer references: <a href="https://redseafish.com/reef-care-program/foundation-elements/">Red Sea Foundation</a> and <a href="https://www.seachem.com/reef-fusion.php">Seachem Reef Fusion</a>.</p>
+        </section>
+        <section class="tool-card" id="water-change">
+          <h2>Water-change &amp; salinity calculator</h2>
+          <p class="tool-copy">Find the percentage changed, approximate post-change salinity, and theoretical dilution over repeated changes.</p>
+          <form id="water-form" novalidate>
+            <div class="fields">
+              <label class="field">Net water volume<input id="water-volume" type="number" step="any" min="0" placeholder="50"></label>
+              <label class="field">Volume unit<select id="water-unit"><option>US gallons</option><option>Liters</option></select></label>
+              <label class="field">Water replaced (same unit)<input id="water-replaced" type="number" step="any" min="0" placeholder="10"></label>
+              <label class="field">Identical changes<input id="water-count" type="number" value="1" min="1" max="100" step="1"></label>
+            </div>
+            <fieldset>
+              <legend>Salinity (optional)</legend>
+              <div class="fields">
+                <label class="field field-wide">Salinity unit<select id="salinity-unit"><option value="ppt">Parts per thousand (ppt)</option><option value="sg">Specific gravity (SG)</option></select></label>
+                <label class="field">Current tank salinity<input id="salinity-current" type="number" step="any" placeholder="34"></label>
+                <label class="field">Replacement water salinity<input id="salinity-new" type="number" step="any" placeholder="35"></label>
+                <label class="field">Target tank salinity<input id="salinity-target" type="number" step="any" placeholder="35"></label>
+              </div>
+            </fieldset>
+            <div class="actions"><button type="submit">Calculate water change</button></div>
+            <output class="tool-result" id="water-result" role="status">Enter tank and replacement volumes. Add salinity readings to estimate mixing.</output>
+          </form>
+          <p class="tool-copy tool-note">Dilution assumes complete mixing, zero nutrient in replacement water, and no new input between changes. SG is approximated at the same temperature. Mix and verify separately; a calculated salinity is not a recommendation for an abrupt adjustment.</p>
+        </section>
+      </div>
+      <div class="tool-stack">
+        <section class="tool-card" id="test-timer">
+          <h2>Test-kit countdown timers</h2>
+          <p class="tool-copy">Pick a wait step, then press Start. Always follow your exact kit instructions; these presets don’t time mixing or the entire test.</p>
+          <div class="actions timer-presets" role="group" aria-label="Test-kit presets">
+            <button class="secondary" type="button" data-seconds="300" aria-pressed="true">API Nitrate · 5:00</button>
+            <button class="secondary" type="button" data-seconds="180" aria-pressed="false">Salifert Nitrate · 3:00</button>
+            <button class="secondary" type="button" data-seconds="180" aria-pressed="false">Hanna HI774 Phosphate · 3:00</button>
+            <button class="secondary" type="button" data-seconds="420" aria-pressed="false">Hanna HI782 Nitrate · 7:00</button>
+          </div>
+          <div class="timer-face">
+            <div class="timer-count" id="timer-count" role="timer" aria-label="Time remaining">5:00</div>
+            <progress id="timer-progress" max="300" value="0" aria-label="Timer elapsed"></progress>
+            <p class="tool-copy" id="timer-status" role="status">Ready to start.</p>
+          </div>
+          <div class="actions">
+            <button id="timer-start" type="button">Start</button>
+            <button id="timer-pause" class="secondary" type="button" disabled>Pause</button>
+            <button id="timer-reset" class="secondary" type="button">Reset</button>
+            <label class="check-option"><input id="timer-beep" type="checkbox"> Beep when done</label>
+          </div>
+          <noscript><p class="tool-note">Enable JavaScript to use the calculators and timer.</p></noscript>
+        </section>
+        <section class="tool-card tool-faq" id="faq">
+          <h2>Reef calculator FAQ</h2>
+          <details><summary>What tank volume should I enter?</summary><p>Use your system’s actual circulating water volume. Include water in the sump and subtract displacement from rock, sand, and equipment instead of using the tank’s advertised capacity.</p></details>
+          <details><summary>Can I add the entire calculated reef dose at once?</summary><p>Not necessarily. Follow your product’s maximum daily dose and adjustment limits, split doses when needed, and retest before dosing again.</p></details>
+          <details><summary>Why might my test kit use a different countdown?</summary><p>Presets cover specific wait steps, not the full procedure. Check the model, reagent instructions, and timing in your own kit before starting.</p></details>
+        </section>
+      </div>
+      <aside class="card tool-cta" aria-label="ReefVial App Store">
+        <p><strong>Search ReefVial on the App Store</strong> · Free to try · 100% offline · No account needed</p>
+      </aside>
+    </main>
+    <footer class="tool-footer"><a href="../../../">kralfilip studio</a> · <a href="../../support/">ReefVial support</a></footer>
+  </div>
+</body>
+</html>
