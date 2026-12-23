@@ -11,6 +11,7 @@ const dayLabel = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: 
 const shortDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 const fullDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const checks = new Map();
+const initialDate = today();
 let nextId = 0;
 
 function element(tag, text = "", className = "") {
@@ -22,6 +23,10 @@ function element(tag, text = "", className = "") {
 
 function value(id) {
   return byId(id).value.trim();
+}
+
+function petDetails() {
+  return { name: value("pet-name"), species: value("species"), weight: value("weight"), vet: value("vet") };
 }
 
 function today() {
@@ -170,7 +175,7 @@ function render() {
     status.textContent = error;
     return;
   }
-  const pet = { name: value("pet-name"), species: value("species"), weight: value("weight"), vet: value("vet") };
+  const pet = petDetails();
   const days = Array.from({ length: 30 }, (_, index) => new Date(start + index * 86_400_000));
   preview.replaceChildren(...Array.from({ length: 5 }, (_, index) => weekSheet(days.slice(index * 7, index * 7 + 7), index, meds, pet)));
 }
@@ -204,6 +209,10 @@ rows.addEventListener("click", (event) => {
 });
 
 byId("load-sample").addEventListener("click", () => {
+  const hasEntries = Object.values(petDetails()).some(Boolean) || date.value !== initialDate ||
+    rows.childElementCount > 0 || checks.size > 0;
+  if (hasEntries && !window.confirm("Replace this log with sample data? Pet details, medications, notes, and dose checkoffs will be lost.")) return;
+
   byId("pet-name").value = "Miso (sample)";
   byId("species").value = "Cat";
   byId("weight").value = "4.2 kg";
@@ -218,5 +227,5 @@ byId("load-sample").addEventListener("click", () => {
 });
 
 print.addEventListener("click", () => window.print());
-date.value = today();
+date.value = initialDate;
 render();
