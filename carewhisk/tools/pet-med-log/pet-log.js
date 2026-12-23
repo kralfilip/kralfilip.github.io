@@ -67,10 +67,11 @@ function medications() {
     );
     row.querySelector(".custom-times").hidden = schedule !== "custom";
     const custom = times.split(",").map((time) => time.trim()).filter(Boolean);
-    const slots = schedule === "custom" ? (custom.length ? custom : ["Dose time"]) : schedules[schedule];
+    const slots = schedule === "custom" ? (custom.length ? [...new Set(custom)] : ["Dose time"]) : schedules[schedule];
     return {
       id: row.dataset.medId,
-      name: name || `Medication ${index + 1}`,
+      name,
+      displayName: name || `Medication ${index + 1}`,
       dose,
       notes,
       schedule: { eight: "Every 8 hours", needed: "As needed" }[schedule] || slots.join(" / "),
@@ -87,12 +88,12 @@ function makeDateHeading(day) {
   return heading;
 }
 
-function makeDoseBox(med, day, slot, index) {
-  const key = JSON.stringify([med.id, day.toISOString(), slot, index]);
+function makeDoseBox(med, day, slot) {
+  const key = JSON.stringify([med.id, med.name, med.dose, day.toISOString(), slot]);
   const box = element("input");
   box.type = "checkbox";
   box.checked = checks.has(key);
-  box.setAttribute("aria-label", `${med.name}, ${fullDate.format(day)}, ${slot}`);
+  box.setAttribute("aria-label", `${med.displayName}, ${fullDate.format(day)}, ${slot}`);
   box.addEventListener("change", () => {
     if (box.checked) checks.set(key, med.id);
     else checks.delete(key);
@@ -111,7 +112,7 @@ function doseTable(days, meds) {
     const row = body.insertRow();
     const heading = element("th");
     heading.scope = "row";
-    heading.append(element("strong", med.name));
+    heading.append(element("strong", med.displayName));
     if (med.dose) heading.append(element("span", med.dose));
     heading.append(element("span", med.schedule));
     if (med.notes) heading.append(element("span", med.notes));
@@ -119,7 +120,7 @@ function doseTable(days, meds) {
     for (const day of days) {
       const cell = row.insertCell();
       const boxes = element("div", "", "dose-boxes");
-      boxes.append(...med.slots.map((slot, index) => makeDoseBox(med, day, slot, index)));
+      boxes.append(...med.slots.map((slot) => makeDoseBox(med, day, slot)));
       cell.append(boxes);
     }
   }
