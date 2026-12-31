@@ -200,10 +200,10 @@ function render() {
 }
 
 const PRESETS = {
-  hvac: { name: "HVAC / Furnace", room: "Utility", warrantyMonths: "120", maintenance: "Replace air filter · every 3 mo" },
-  "water-heater": { name: "Water Heater", room: "Utility", warrantyMonths: "60", maintenance: "Flush tank & check anode · yearly" },
-  dishwasher: { name: "Dishwasher", room: "Kitchen", warrantyMonths: "24", maintenance: "Clean drain filter · monthly" },
-  fridge: { name: "Refrigerator", room: "Kitchen", warrantyMonths: "24", maintenance: "Vacuum coils & swap water filter · 6 mo" },
+  hvac: { name: "HVAC / Furnace", room: "Utility", warrantyMonths: "0", maintenance: "Replace air filter · every 3 mo" },
+  "water-heater": { name: "Water Heater", room: "Utility", warrantyMonths: "0", maintenance: "Flush tank & check anode · yearly" },
+  dishwasher: { name: "Dishwasher", room: "Kitchen", warrantyMonths: "0", maintenance: "Clean drain filter · monthly" },
+  fridge: { name: "Refrigerator", room: "Kitchen", warrantyMonths: "0", maintenance: "Vacuum coils & swap water filter · 6 mo" },
 };
 
 byId("binder-form").addEventListener("submit", (e) => e.preventDefault());
