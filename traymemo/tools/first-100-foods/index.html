@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Printable First 100 Foods &amp; Top 9 Allergens Checklist | TrayMemo</title>
+  <meta name="description" content="Track baby’s first 100 foods and U.S. Top 9 allergen exposures in your browser, add custom family foods, and print or save a clean fridge checklist PDF.">
+  <link rel="canonical" href="https://kralfilip.github.io/traymemo/tools/first-100-foods/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="kralfilip studio">
+  <meta property="og:title" content="Printable First 100 Foods &amp; Top 9 Allergens Checklist | TrayMemo">
+  <meta property="og:description" content="Free interactive First 100 Foods and Top 9 Allergens checklist for starting solids. Print or save as PDF with zero signup.">
+  <meta property="og:url" content="https://kralfilip.github.io/traymemo/tools/first-100-foods/">
+  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../../tools.css">
+  <link rel="stylesheet" href="printable.css">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"Does my baby need to try all 100 foods before turning one?","acceptedAnswer":{"@type":"Answer","text":"No. A 100-foods checklist is simply a record-keeping tool to help you see what your child has already tried. There is no required order, deadline, or target count."}},
+      {"@type":"Question","name":"What are the U.S. Top 9 major food allergens?","acceptedAnswer":{"@type":"Answer","text":"Under U.S. law (21 U.S.C. § 321(qq)), the nine major food allergens are milk, egg, peanut, tree nuts, soy, wheat, fish, crustacean shellfish, and sesame. A checked box is a personal record, not a sign of tolerance."}},
+      {"@type":"Question","name":"Does this checklist store or upload my child’s details?","acceptedAnswer":{"@type":"Answer","text":"No. Everything stays in this open browser page and is cleared when you close or reload it. Print or save as PDF to keep a private copy for your fridge or pediatrician visit."}}
+    ]
+  }
+  </script>
+  <script src="first-foods.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="layout tool">
+    <header class="masthead screen-only">
+      <a class="brand" href="../../../">kralfilip studio</a>
+      <nav aria-label="TrayMemo pages">
+        <ul class="links">
+          <li><a href="../../privacy/">Privacy Policy</a></li>
+          <li><a href="../../terms/">Terms of Use</a></li>
+          <li><a href="../../support/">Support</a></li>
+          <li><a href="./" aria-current="page">First 100 foods</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="tool-hero screen-only">
+        <p class="eyebrow">TrayMemo · Free printable for starting solids</p>
+        <h1>First 100 Foods &amp; Top 9 Allergens Checklist</h1>
+        <p>Check off foods your child has already tried, log Top 9 allergen exposure dates, add family favorites, and print a clean fridge sheet or pediatrician summary. Everything stays in this browser.</p>
+        <nav class="tool-jump" aria-label="On this page">
+          <ul class="links">
+            <li><a href="#profile">Details</a></li>
+            <li><a href="#allergens">Top 9 allergens</a></li>
+            <li><a href="#foods">First 100 foods</a></li>
+            <li><a href="#preview">Print preview</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="tool-stack">
+        <section class="tool-card screen-only" id="profile">
+          <div class="section-toolbar">
+            <div>
+              <h2>Checklist details</h2>
+              <p class="tool-copy">Optional header info for your printout. Nothing is uploaded or saved when you close the page.</p>
+            </div>
+            <div class="actions inline-actions">
+              <button type="button" class="secondary" id="load-sample">Load Sample</button>
+              <button type="button" class="secondary" id="clear-all">Clear All</button>
+            </div>
+          </div>
+          <form id="meta-form" autocomplete="off">
+            <div class="fields">
+              <label class="field">Child nickname (optional)<input id="child-name" maxlength="40" placeholder="e.g. Nora"></label>
+              <label class="field">Started solids (optional)<input id="start-date" type="date" min="1900-01-01" max="9999-12-31"></label>
+              <label class="field">Pediatrician contact (optional)<input id="pediatrician" maxlength="90" placeholder="Clinic name or phone"></label>
+            </div>
+          </form>
+          <div class="summary-strip" role="status" aria-live="polite" id="progress-summary">
+            <span><strong id="foods-count">0</strong> / <span id="foods-total">100</span> foods checked</span>
+            <span><strong id="allergens-count">0</strong> / 9 allergens logged</span>
+          </div>
+          <p class="tool-copy tool-note" id="editor-status" role="status"></p>
+          <noscript><p class="tool-note">Enable JavaScript to check off foods, track allergens, and print the customized checklist.</p></noscript>
+        </section>
+
+        <section class="tool-card screen-only" id="allergens">
+          <h2>Top 9 U.S. major allergens</h2>
+          <p class="tool-copy">Record exposures you have already offered and note dates or reactions for your pediatrician. A checkmark is a record, not a sign of tolerance.</p>
+          <div id="allergen-list" class="allergen-editor"></div>
+        </section>
+
+        <section class="tool-card screen-only" id="foods">
+          <h2>First 100 foods checklist</h2>
+          <p class="tool-copy">Use what fits your family. There is no required order, deadline, or need to reach 100.</p>
+          <div class="fields food-controls">
+            <label class="field">Filter foods<input id="food-filter" type="search" placeholder="Search by food name…"></label>
+            <label class="field">Category
+              <select id="category-filter">
+                <option value="all">All categories</option>
+              </select>
+            </label>
+          </div>
+          <form id="custom-food-form" class="custom-food-form" autocomplete="off">
+            <label class="field">Add a custom family food
+              <input id="custom-food-input" maxlength="45" placeholder="e.g. Buckwheat pancake, Polenta">
+            </label>
+            <button type="submit" class="secondary">Add food</button>
+          </form>
+          <div id="food-groups" class="food-editor-grid"></div>
+        </section>
+
+        <section class="tool-card sheet-preview" id="preview">
+          <div class="screen-only preview-toolbar">
+            <div>
+              <h2>Print preview</h2>
+              <p class="tool-copy">Prints cleanly on US Letter or A4 with your checked foods and Top 9 allergen log.</p>
+            </div>
+            <button type="button" id="print-sheet">Print / Save as PDF</button>
+          </div>
+          <div id="printable-sheet"></div>
+        </section>
+
+        <section class="tool-card tool-faq screen-only" id="faq">
+          <h2>First 100 foods FAQ</h2>
+          <details><summary>Does my baby need to try all 100 foods before turning one?</summary><p>No. A 100-foods checklist is simply a record-keeping tool to help you see what your child has already tried. There is no required order, deadline, or target count.</p></details>
+          <details><summary>What are the U.S. Top 9 major food allergens?</summary><p>Under U.S. law (<a href="https://www.law.cornell.edu/uscode/text/21/321">21 U.S.C. § 321(qq)</a>), the nine major food allergens are milk, egg, peanut, tree nuts, soy, wheat, fish, crustacean shellfish, and sesame. A checked box is a personal record, not a sign of tolerance.</p></details>
+          <details><summary>Does this checklist store or upload my child’s details?</summary><p>No. Everything stays in this open browser page and is cleared when you close or reload it. Print or save as PDF to keep a private copy for your fridge or pediatrician visit.</p></details>
+          <details><summary>Is this feeding advice or medical guidance?</summary><p>No. Food names are log labels, not serving instructions. Ask your child’s pediatrician about readiness, safe preparation, allergies, or reactions. See also <a href="https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx">American Academy of Pediatrics: Starting Solid Foods</a>.</p></details>
+        </section>
+      </div>
+
+      <aside class="card tool-cta screen-only" aria-label="TrayMemo App Store">
+        <p><strong>Search TrayMemo on the App Store</strong> · Free to try · 100% offline · No account needed</p>
+      </aside>
+    </main>
+    <footer class="tool-footer screen-only"><a href="../../../">kralfilip studio</a> · <a href="../../support/">TrayMemo support</a></footer>
+  </div>
+</body>
+</html>

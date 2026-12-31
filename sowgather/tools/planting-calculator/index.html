@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frost-Date Planting Calendar, Bed Spacing &amp; Crop Rotation Calculator | SowGather</title>
+  <meta name="description" content="Calculate indoor sowing, outdoor transplant, and harvest dates from your last spring frost, size raised-bed plant spacing and yield, and check 3-year botanical crop rotation.">
+  <link rel="canonical" href="https://kralfilip.github.io/sowgather/tools/planting-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="kralfilip studio">
+  <meta property="og:title" content="Frost-Date Planting Calendar, Bed Spacing &amp; Crop Rotation Calculator | SowGather">
+  <meta property="og:description" content="Calculate sowing dates from your last spring frost, raised-bed plant spacing &amp; yield, and 3-year crop rotation conflicts for 30 common vegetables and herbs.">
+  <meta property="og:url" content="https://kralfilip.github.io/sowgather/tools/planting-calculator/">
+  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../../tools.css">
+  <link rel="stylesheet" href="garden.css">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"How do last spring frost dates determine when to sow?","acceptedAnswer":{"@type":"Answer","text":"Each crop has a conservative offset in days relative to your local cautious last spring frost. Warm-season transplants like tomatoes are started indoors weeks before frost and planted out after overnight temperatures stay above their minimum threshold, while cool-season crops like peas and radishes can be direct-sown outdoors before last frost."}},
+      {"@type":"Question","name":"How is raised-bed plant capacity calculated?","acceptedAnswer":{"@type":"Answer","text":"Capacity is calculated from your bed’s length and width divided by the crop’s recommended within-row and between-row spacing. Actual counts can vary slightly if you use intensive or staggered spacing; check your seed packet for cultivar-specific advice."}},
+      {"@type":"Question","name":"Why does crop rotation use botanical families?","acceptedAnswer":{"@type":"Answer","text":"Plants in the same botanical family (such as tomatoes, peppers, eggplants, and potatoes in Solanaceae) often share soil-borne pests and diseases. Leaving at least a three-season gap before repeating the same family in a bed helps reduce carryover."}}
+    ]
+  }
+  </script>
+  <script src="planting-calculator.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="layout tool">
+    <header class="masthead">
+      <a class="brand" href="../../../">kralfilip studio</a>
+      <nav aria-label="SowGather pages">
+        <ul class="links">
+          <li><a href="../../privacy/">Privacy Policy</a></li>
+          <li><a href="../../terms/">Terms of Use</a></li>
+          <li><a href="../../support/">Support</a></li>
+          <li><a href="./" aria-current="page">Planting calculator</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="tool-hero">
+        <p class="eyebrow">SowGather · Free vegetable garden planner</p>
+        <h1>Frost-Date Planting, Bed Spacing &amp; Crop Rotation Calculator</h1>
+        <p>Turn your local last spring frost date into a 30-crop sowing and harvest calendar, calculate how many plants fit in a raised bed, and check 3-year botanical crop rotation. Runs locally in this browser.</p>
+        <nav class="tool-jump" aria-label="On this page">
+          <ul class="links">
+            <li><a href="#frost-calendar">Frost calendar</a></li>
+            <li><a href="#bed-spacing">Bed spacing</a></li>
+            <li><a href="#rotation">Crop rotation</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="tool-grid">
+        <section class="tool-card" id="bed-spacing">
+          <h2>Raised-bed spacing &amp; yield calculator</h2>
+          <p class="tool-copy">Estimate how many plants fit in a rectangular bed and a typical fresh harvest range over one crop cycle.</p>
+          <form id="spacing-form" novalidate>
+            <div class="fields">
+              <label class="field field-wide">Crop
+                <select id="spacing-crop"></select>
+              </label>
+              <label class="field">Bed length<input id="bed-length" type="number" step="any" min="0" value="240"></label>
+              <label class="field">Bed width<input id="bed-width" type="number" step="any" min="0" value="120"></label>
+              <label class="field">Units
+                <select id="spacing-unit">
+                  <option value="metric">Centimeters &amp; kg</option>
+                  <option value="imperial">Feet &amp; lb</option>
+                </select>
+              </label>
+              <label class="field"><span id="plant-unit-label">Within-row (cm)</span><input id="plant-spacing" type="number" step="any" min="1"></label>
+              <label class="field"><span id="row-unit-label">Between rows (cm)</span><input id="row-spacing" type="number" step="any" min="1"></label>
+            </div>
+            <div class="actions">
+              <button type="submit">Calculate bed capacity</button>
+              <button type="button" class="secondary" id="reset-spacing">Use crop defaults</button>
+            </div>
+            <output class="tool-result" id="spacing-result" role="status">Enter bed dimensions to calculate plant count and estimated harvest.</output>
+          </form>
+          <div id="bed-diagram" class="bed-diagram" aria-label="Bed layout preview"></div>
+          <p class="tool-copy tool-note">Spacing assumes thinned stands. Yield ranges are temperate planning priors per planted area, not guarantees; check your seed packet for cultivar spacing.</p>
+        </section>
+
+        <section class="tool-card" id="rotation">
+          <h2>3-year crop rotation checker</h2>
+          <p class="tool-copy">Check whether a planned crop shares a botanical family with what grew in the same bed over the past three seasons.</p>
+          <form id="rotation-form" novalidate>
+            <div class="fields">
+              <label class="field field-wide">Crop you want to plant this season
+                <select id="rotation-target"></select>
+              </label>
+              <label class="field">Last year (Year −1)
+                <select id="rotation-y1"></select>
+              </label>
+              <label class="field">2 years ago (Year −2)
+                <select id="rotation-y2"></select>
+              </label>
+              <label class="field">3 years ago (Year −3)
+                <select id="rotation-y3"></select>
+              </label>
+            </div>
+            <div class="actions">
+              <button type="submit">Check rotation</button>
+              <button type="button" class="secondary" id="rotation-clear">Reset history</button>
+            </div>
+            <output class="tool-result" id="rotation-result" role="status">Select a planned crop and any recent crops from the same bed.</output>
+          </form>
+          <div id="rotation-suggestions" class="rotation-suggestions"></div>
+        </section>
+      </div>
+
+      <div class="tool-stack">
+        <section class="tool-card" id="frost-calendar">
+          <h2>Frost-date sowing &amp; harvest calendar</h2>
+          <p class="tool-copy">Set your cautious last spring frost date to calculate indoor start dates, outdoor direct-sow or transplant dates, minimum overnight temperatures, and approximate first harvest.</p>
+          <form id="calendar-form" novalidate>
+            <div class="fields">
+              <label class="field">Last spring frost date<input id="frost-date" type="date" min="1900-01-01" max="9999-12-31" required></label>
+              <label class="field">Sun filter
+                <select id="sun-filter">
+                  <option value="all">All sun levels</option>
+                  <option value="full_sun">Full sun (≥6 h/day)</option>
+                  <option value="partial_sun">Tolerates partial sun (≥3 h/day)</option>
+                </select>
+              </label>
+              <label class="field">Method filter
+                <select id="method-filter">
+                  <option value="all">All methods</option>
+                  <option value="indoor">Start indoors &amp; transplant</option>
+                  <option value="direct">Direct sow / tuber outdoors</option>
+                </select>
+              </label>
+              <label class="field">Temperature unit
+                <select id="temp-unit">
+                  <option value="c">Celsius (°C)</option>
+                  <option value="f">Fahrenheit (°F)</option>
+                </select>
+              </label>
+            </div>
+            <div class="actions frost-presets" role="group" aria-label="Example frost date presets">
+              <button type="button" class="secondary" data-frost="04-01">Mild (Apr 1)</button>
+              <button type="button" class="secondary" data-frost="04-20">Temperate (Apr 20)</button>
+              <button type="button" class="secondary" data-frost="05-15">Central Europe / Ice Saints (May 15)</button>
+              <button type="button" class="secondary" data-frost="05-30">Cool / Highland (May 30)</button>
+            </div>
+          </form>
+          <div class="table-scroll">
+            <table class="calendar-table" id="calendar-table">
+              <thead>
+                <tr>
+                  <th scope="col">Crop &amp; family</th>
+                  <th scope="col">Method</th>
+                  <th scope="col">Sow date</th>
+                  <th scope="col">Plant out</th>
+                  <th scope="col">Min night temp</th>
+                  <th scope="col">Est. first harvest</th>
+                </tr>
+              </thead>
+              <tbody id="calendar-body"></tbody>
+            </table>
+          </div>
+          <p class="tool-copy tool-note">Offsets are temperate outdoor planning defaults (including Central European lowlands). Always follow your seed packet and local 10-day overnight forecast before planting frost-sensitive crops outdoors.</p>
+          <noscript><p class="tool-note">Enable JavaScript to use the planting calendar, bed spacing, and rotation calculators.</p></noscript>
+        </section>
+
+        <section class="tool-card tool-faq" id="faq">
+          <h2>Garden planting calculator FAQ</h2>
+          <details><summary>How do last spring frost dates determine when to sow?</summary><p>Each crop has a conservative offset in days relative to your local cautious last spring frost. Warm-season transplants like tomatoes are started indoors weeks before frost and planted out after overnight temperatures stay above their minimum threshold, while cool-season crops like peas and radishes can be direct-sown outdoors before last frost.</p></details>
+          <details><summary>How is raised-bed plant capacity calculated?</summary><p>Capacity is calculated from your bed’s length and width divided by the crop’s recommended within-row and between-row spacing. Actual counts can vary slightly if you use intensive or staggered spacing; check your seed packet for cultivar-specific advice.</p></details>
+          <details><summary>Why does crop rotation use botanical families?</summary><p>Plants in the same botanical family (such as tomatoes, peppers, eggplants, and potatoes in Solanaceae) often share soil-borne pests and diseases. Leaving at least a three-season gap before repeating the same family in a bed helps reduce carryover.</p></details>
+        </section>
+      </div>
+
+      <aside class="card tool-cta" aria-label="SowGather App Store">
+        <p><strong>Search SowGather on the App Store</strong> · Plan raised beds, frost dates &amp; crop rotation on iOS</p>
+      </aside>
+    </main>
+    <footer class="tool-footer"><a href="../../../">kralfilip studio</a> · <a href="../../support/">SowGather support</a></footer>
+  </div>
+</body>
+</html>
