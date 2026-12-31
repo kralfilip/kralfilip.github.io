@@ -198,7 +198,8 @@ for (const crop of CROPS) {
   rotTarget.append(new Option(`${crop.name} — ${crop.family}`, crop.id));
 }
 for (const sel of rotSelects) {
-  sel.append(new Option("None / fallow / unknown", ""));
+  sel.append(new Option("Unknown", ""));
+  sel.append(new Option("Fallow / no crop", "fallow"));
   for (const crop of CROPS) {
     sel.append(new Option(`${crop.name} (${crop.family})`, crop.id));
   }
@@ -208,10 +209,12 @@ function checkRotation() {
   const target = cropMap.get(rotTarget.value);
   const history = rotSelects.map((sel, idx) => ({
     yearsAgo: idx + 1,
-    crop: sel.value ? cropMap.get(sel.value) : null,
+    value: sel.value,
+    crop: sel.value && sel.value !== "fallow" ? cropMap.get(sel.value) : null,
   }));
 
   const usedFamilies = new Set(history.filter((h) => h.crop).map((h) => h.crop.family));
+  const unknownYears = history.filter((h) => !h.value).map((h) => `Year −${h.yearsAgo}`);
   const conflicts = history.filter((h) => h.crop && h.crop.family === target.family);
   const sugBox = byId("rotation-suggestions");
 
@@ -227,25 +230,39 @@ function checkRotation() {
     );
     const safeCrops = CROPS.filter((c) => !usedFamilies.has(c.family));
     const safeFamilies = [...new Set(safeCrops.map((c) => c.family))].slice(0, 4);
-    const intro = el("p", "Safe botanical families for this bed this season:");
+    const intro = el(
+      "p",
+      unknownYears.length
+        ? `Families absent from entered seasons (verify ${unknownYears.join(", ")}):`
+        : "Safe botanical families for this bed this season:"
+    );
     const ul = el("ul");
     for (const fam of safeFamilies) {
       const examples = safeCrops.filter((c) => c.family === fam).slice(0, 3).map((c) => c.name).join(", ");
       ul.append(el("li", `${fam}: ${examples}`));
     }
     sugBox.replaceChildren(intro, ul);
-  } else if (usedFamilies.size === 0) {
+  } else if (unknownYears.length === 3) {
     showResult(
       "rotation-result",
-      `Clear to plant ${target.name} (${target.family}).`,
-      "No prior crops selected. Add up to 3 years of bed history to check for same-family conflicts."
+      `3-year history not entered for ${target.name} (${target.family}).`,
+      "Select what grew in this bed (or Fallow / no crop) for each of the past 3 seasons to check for same-family conflicts."
+    );
+    sugBox.replaceChildren();
+  } else if (unknownYears.length > 0) {
+    showResult(
+      "rotation-result",
+      `No conflict in entered seasons for ${target.name} (${target.family}).`,
+      `History is incomplete (${unknownYears.join(", ")} unknown), so full 3-year clearance cannot be confirmed.`
     );
     sugBox.replaceChildren();
   } else {
     showResult(
       "rotation-result",
       `Good rotation for ${target.name} (${target.family}).`,
-      `No ${target.family} crops were grown in this bed over the last 3 seasons (previous families: ${[...usedFamilies].join(", ")}).`
+      usedFamilies.size
+        ? `No ${target.family} crops were grown in this bed over the last 3 seasons (previous families: ${[...usedFamilies].join(", ")}).`
+        : `Bed was fallow for all 3 prior seasons, so ${target.name} is clear to plant.`
     );
     sugBox.replaceChildren();
   }
