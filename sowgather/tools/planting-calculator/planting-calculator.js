@@ -119,10 +119,11 @@ function calculateSpacing() {
     return showResult("spacing-result", "Bed is smaller than one plant’s spacing.", `${crop.name} needs at least ${fmtNum(pCm, 0)} × ${fmtNum(rCm, 0)} cm per plant.`, true);
   }
 
-  const areaM2 = (lengthCm * widthCm) / 10_000;
-  const yieldMinKg = areaM2 * crop.yieldMin;
-  const yieldMaxKg = areaM2 * crop.yieldMax;
-  const areaLabel = imperial ? `${fmtNum(areaM2 * 10.7639)} sq ft` : `${fmtNum(areaM2, 2)} m²`;
+  const grossAreaM2 = (lengthCm * widthCm) / 10_000;
+  const plantedAreaM2 = Math.min(grossAreaM2, (total * pCm * rCm) / 10_000);
+  const yieldMinKg = plantedAreaM2 * crop.yieldMin;
+  const yieldMaxKg = plantedAreaM2 * crop.yieldMax;
+  const areaLabel = imperial ? `${fmtNum(plantedAreaM2 * 10.7639)} sq ft` : `${fmtNum(plantedAreaM2, 2)} m²`;
   const yieldLabel = imperial
     ? `${fmtNum(yieldMinKg * 2.20462)}–${fmtNum(yieldMaxKg * 2.20462)} lb`
     : `${fmtNum(yieldMinKg)}–${fmtNum(yieldMaxKg)} kg`;
@@ -130,7 +131,7 @@ function calculateSpacing() {
   showResult(
     "spacing-result",
     `${total} ${total === 1 ? "plant" : "plants"} (${rows} ${rows === 1 ? "row" : "rows"} × ${perRow}).`,
-    `Bed area: ${areaLabel}. Typical fresh harvest prior for ${crop.name}: ${yieldLabel} over one cycle.`
+    `Planted area: ${areaLabel}. Typical fresh harvest prior for ${crop.name}: ${yieldLabel} over one cycle.`
   );
 
   // Render mini dot diagram (capped for clean display)
