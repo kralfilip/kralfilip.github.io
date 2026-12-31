@@ -159,9 +159,23 @@ spacingCrop.addEventListener("change", () => {
 
 spacingUnit.addEventListener("change", () => {
   const imperial = spacingUnit.value === "imperial";
-  bedLength.value = imperial ? "8" : "240";
-  bedWidth.value = imperial ? "4" : "120";
-  applyCropDefaults();
+  const unit = imperial ? "in" : "cm";
+  byId("plant-unit-label").textContent = `Within-row (${unit})`;
+  byId("row-unit-label").textContent = `Between rows (${unit})`;
+  const convBed = (v) => (imperial ? v / 30.48 : v * 30.48);
+  const convSpace = (v) => (imperial ? cmToIn(v) : inToCm(v));
+  if (Number.isFinite(bedLength.valueAsNumber) && bedLength.valueAsNumber > 0) {
+    bedLength.value = Number(convBed(bedLength.valueAsNumber).toFixed(imperial ? 2 : 0));
+  }
+  if (Number.isFinite(bedWidth.valueAsNumber) && bedWidth.valueAsNumber > 0) {
+    bedWidth.value = Number(convBed(bedWidth.valueAsNumber).toFixed(imperial ? 2 : 0));
+  }
+  if (Number.isFinite(plantSpacing.valueAsNumber) && plantSpacing.valueAsNumber > 0) {
+    plantSpacing.value = Number(convSpace(plantSpacing.valueAsNumber).toFixed(1));
+  }
+  if (Number.isFinite(rowSpacing.valueAsNumber) && rowSpacing.valueAsNumber > 0) {
+    rowSpacing.value = Number(convSpace(rowSpacing.valueAsNumber).toFixed(1));
+  }
   calculateSpacing();
 });
 
