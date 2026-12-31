@@ -39,13 +39,13 @@ function addMonthsUTC(date, months) {
 
 function computeWarranty(item) {
   const today = parseUTC(todayISO());
+  const start = parseUTC(item.purchaseDate);
   let endDate = null;
 
   if (item.warrantyMonths === "custom") {
     endDate = parseUTC(item.customEnd);
   } else {
     const months = Number(item.warrantyMonths);
-    const start = parseUTC(item.purchaseDate);
     if (start && months > 0) {
       endDate = addMonthsUTC(start, months);
     }
@@ -55,8 +55,16 @@ function computeWarranty(item) {
     return { state: "unknown", label: "Coverage unknown", endText: "Unknown" };
   }
 
-  const diffDays = Math.round((endDate.getTime() - today.getTime()) / 86_400_000);
   const endText = fmtDate.format(endDate);
+  if (start && start.getTime() > today.getTime()) {
+    if (endDate.getTime() < start.getTime()) {
+      return { state: "unknown", label: "Check dates", endText: `${endText} (before purchase date)` };
+    }
+    const startText = fmtDate.format(start);
+    return { state: "upcoming", label: `Starts ${startText}`, endText: `${endText} (starts ${startText})` };
+  }
+
+  const diffDays = Math.round((endDate.getTime() - today.getTime()) / 86_400_000);
 
   if (diffDays < 0) {
     return { state: "expired", label: `Expired (${Math.abs(diffDays)}d ago)`, endText: `${endText} (expired)` };

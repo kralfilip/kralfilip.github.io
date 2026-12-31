@@ -44,6 +44,7 @@
   font-weight: 650;
 }
 .warranty-pill[data-state="active"] { background: var(--tint); color: var(--accent); }
+.warranty-pill[data-state="upcoming"] { background: #e8f1f5; color: #195466; }
 .warranty-pill[data-state="soon"] { background: #fdf3dc; color: #7a4c00; }
 .warranty-pill[data-state="expired"] { background: #fbeee8; color: #792f1b; }
 .warranty-pill[data-state="unknown"] { background: #e8ecea; color: #43544a; }
