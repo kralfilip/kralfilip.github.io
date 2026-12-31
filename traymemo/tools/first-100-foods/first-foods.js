@@ -317,7 +317,7 @@ function renderPrintPreview() {
     const tdTried = tr.insertCell();
     tdTried.textContent = state.tried ? "✓" : "☐";
     const tdDate = tr.insertCell();
-    tdDate.textContent = state.date ? formatDate(state.date) : "";
+    tdDate.textContent = state.tried && state.date ? formatDate(state.date) : "";
     const tdExp = tr.insertCell();
     tdExp.textContent = state.tried ? `${state.exposures}×` : "";
     const tdNote = tr.insertCell();
