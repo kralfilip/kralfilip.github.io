@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Appliance Warranty Calculator &amp; Printable Maintenance Binder | DwellDocket</title>
+  <meta name="description" content="Calculate home appliance warranty expiration dates, organize model and serial numbers, track next maintenance tasks, and print a clean home binder PDF.">
+  <link rel="canonical" href="https://kralfilip.github.io/dwelldocket/tools/warranty-binder/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="kralfilip studio">
+  <meta property="og:title" content="Home Appliance Warranty Calculator &amp; Printable Maintenance Binder | DwellDocket">
+  <meta property="og:description" content="Track appliance warranty end dates, serial numbers, proof-of-purchase locations, and maintenance tasks. Print or save as PDF with zero signup.">
+  <meta property="og:url" content="https://kralfilip.github.io/dwelldocket/tools/warranty-binder/">
+  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../../tools.css">
+  <link rel="stylesheet" href="printable.css">
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"How is each appliance warranty expiration date calculated?","acceptedAnswer":{"@type":"Answer","text":"Enter the purchase or installation date and the warranty length in months or years (such as 1, 2, 5, or 10 years), and the tool calculates the estimated coverage end date and days remaining. Always verify exact coverage terms and transferability with the manufacturer or seller."}},
+      {"@type":"Question","name":"Does this binder store or upload my serial numbers or home details?","acceptedAnswer":{"@type":"Answer","text":"No. Everything stays in this open browser tab and is cleared when you close or reload the page. Print or save as PDF and keep filled sheets and receipts somewhere private."}},
+      {"@type":"Question","name":"How do I save the appliance binder as a PDF?","acceptedAnswer":{"@type":"Answer","text":"Select Print / Save as PDF in the Print preview section and choose Save as PDF in your browser’s print dialog. The editing form is hidden automatically so only the binder pages print."}}
+    ]
+  }
+  </script>
+  <script src="warranty-binder.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="layout tool">
+    <header class="masthead screen-only">
+      <a class="brand" href="../../../">kralfilip studio</a>
+      <nav aria-label="DwellDocket pages">
+        <ul class="links">
+          <li><a href="../../privacy/">Privacy Policy</a></li>
+          <li><a href="../../terms/">Terms of Use</a></li>
+          <li><a href="../../support/">Support</a></li>
+          <li><a href="./" aria-current="page">Warranty binder</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="tool-hero screen-only">
+        <p class="eyebrow">DwellDocket · Free home inventory &amp; warranty organizer</p>
+        <h1>Home Appliance Warranty Calculator &amp; Printable Binder</h1>
+        <p>Check remaining warranty coverage across your appliances and home systems, record model and receipt locations, and print a clean binder or move-in handover sheet. Nothing leaves this browser.</p>
+        <nav class="tool-jump" aria-label="On this page">
+          <ul class="links">
+            <li><a href="#inventory">Appliances &amp; warranties</a></li>
+            <li><a href="#preview">Print preview</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="tool-stack">
+        <section class="tool-card screen-only" id="inventory">
+          <div class="section-toolbar">
+            <div>
+              <h2>Build your appliance &amp; warranty index</h2>
+              <p class="tool-copy">Add the appliances and systems you rely on most. Mark missing details as “unknown” and verify coverage dates with your provider.</p>
+            </div>
+            <div class="actions inline-actions">
+              <button type="button" class="secondary" id="load-sample">Load Sample</button>
+              <button type="button" class="secondary" id="clear-all">Clear All</button>
+            </div>
+          </div>
+
+          <form id="binder-form" autocomplete="off">
+            <fieldset>
+              <legend>Home details</legend>
+              <div class="fields">
+                <label class="field">Home nickname (optional)<input id="home-name" maxlength="60" placeholder="e.g. Maple Street House"></label>
+                <label class="field">Walkthrough / updated date<input id="walkthrough-date" type="date" min="1900-01-01" max="9999-12-31"></label>
+              </div>
+            </fieldset>
+
+            <div class="summary-strip" id="warranty-summary" role="status" aria-live="polite">
+              <span><strong id="sum-total">0</strong> items</span>
+              <span><strong id="sum-active">0</strong> active warranties</span>
+              <span><strong id="sum-soon">0</strong> expiring ≤90d</span>
+              <span><strong id="sum-expired">0</strong> expired</span>
+            </div>
+
+            <fieldset>
+              <legend>Appliances &amp; home systems</legend>
+              <div id="items-list"></div>
+              <div class="actions">
+                <button type="button" id="add-item">Add appliance / system</button>
+                <button type="button" class="secondary" data-preset="hvac">+ HVAC / Furnace</button>
+                <button type="button" class="secondary" data-preset="water-heater">+ Water Heater</button>
+                <button type="button" class="secondary" data-preset="dishwasher">+ Dishwasher</button>
+                <button type="button" class="secondary" data-preset="fridge">+ Refrigerator</button>
+              </div>
+              <p class="tool-copy tool-note" id="editor-status" role="status"></p>
+            </fieldset>
+          </form>
+          <noscript><p class="tool-note">Enable JavaScript to calculate warranty dates and generate the printable binder.</p></noscript>
+        </section>
+
+        <section class="tool-card binder-preview" id="preview">
+          <div class="screen-only preview-toolbar">
+            <div>
+              <h2>Print preview</h2>
+              <p class="tool-copy">Includes the Equipment &amp; Warranty Index plus a Maintenance &amp; Service Log sheet.</p>
+            </div>
+            <button type="button" id="print-binder">Print / Save as PDF</button>
+          </div>
+          <div id="binder-output"></div>
+        </section>
+
+        <section class="tool-card tool-faq screen-only" id="faq">
+          <h2>Home warranty binder FAQ</h2>
+          <details><summary>How is each appliance warranty expiration date calculated?</summary><p>Enter the purchase or installation date and the warranty length in months or years (such as 1, 2, 5, or 10 years), and the tool calculates the estimated coverage end date and days remaining. Always verify exact coverage terms and transferability with the manufacturer or seller.</p></details>
+          <details><summary>Does this binder store or upload my serial numbers or home details?</summary><p>No. Everything stays in this open browser tab and is cleared when you close or reload the page. Print or save as PDF and keep filled sheets and receipts somewhere private.</p></details>
+          <details><summary>How do I save the appliance binder as a PDF?</summary><p>Select Print / Save as PDF in the Print preview section and choose Save as PDF in your browser’s print dialog. The editing form is hidden automatically so only the binder pages print.</p></details>
+        </section>
+      </div>
+
+      <aside class="card tool-cta screen-only" aria-label="DwellDocket App Store">
+        <p><strong>Search DwellDocket on the App Store</strong> · Free to try · 100% offline · No account needed</p>
+      </aside>
+    </main>
+    <footer class="tool-footer screen-only"><a href="../../../">kralfilip studio</a> · <a href="../../support/">DwellDocket support</a></footer>
+  </div>
+
+  <template id="item-template">
+    <div class="item-row">
+      <div class="item-heading">
+        <div>
+          <h3></h3>
+          <span class="warranty-pill" data-state="unknown">Coverage unknown</span>
+        </div>
+        <button type="button" class="secondary remove-item">Remove</button>
+      </div>
+      <div class="fields">
+        <label class="field">Item / appliance<input data-field="name" maxlength="60" placeholder="e.g. Bosch Dishwasher"></label>
+        <label class="field">Room / location<input data-field="room" maxlength="40" placeholder="e.g. Kitchen"></label>
+        <label class="field">Model &amp; serial<input data-field="model" maxlength="70" placeholder="e.g. SHP878ZD5N / SN-…"></label>
+        <label class="field">Purchase / install date<input data-field="purchaseDate" type="date" min="1950-01-01" max="9999-12-31"></label>
+        <label class="field">Warranty term
+          <select data-field="warrantyMonths">
+            <option value="0">Unknown / none</option>
+            <option value="12">1 year (12 mo)</option>
+            <option value="24">2 years (24 mo)</option>
+            <option value="36">3 years (36 mo)</option>
+            <option value="60">5 years (60 mo)</option>
+            <option value="120">10 years (120 mo)</option>
+            <option value="custom">Custom end date</option>
+          </select>
+        </label>
+        <label class="field custom-end-wrap" hidden>Custom coverage end date<input data-field="customEnd" type="date" min="1950-01-01" max="9999-12-31"></label>
+        <label class="field">Proof of purchase location<input data-field="receipt" maxlength="70" placeholder="e.g. Email PDF / Kitchen drawer"></label>
+        <label class="field">Next maintenance task &amp; due<input data-field="maintenance" maxlength="80" placeholder="e.g. Clean filter · Apr 2027"></label>
+      </div>
+    </div>
+  </template>
+</body>
+</html>

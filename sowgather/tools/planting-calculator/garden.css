@@ -1,0 +1,83 @@
+.frost-presets { margin-top: 0.75rem; }
+
+.table-scroll {
+  margin-top: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.calendar-table {
+  width: 100%;
+  min-width: 38rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.calendar-table :is(th, td) {
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.calendar-table thead {
+  background: var(--tint);
+  color: var(--accent);
+}
+
+.calendar-table tbody tr:last-child :is(th, td) { border-bottom: 0; }
+
+.crop-family {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: #43544a;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.12rem 0.45rem;
+  border-radius: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  background: var(--tint);
+  color: var(--accent);
+}
+
+.bed-diagram {
+  margin-top: 0.85rem;
+  padding: 0.75rem;
+  border: 1px dashed #82988b;
+  border-radius: 0.5rem;
+  background: #f6f8f4;
+}
+
+.bed-diagram-caption {
+  margin: 0 0 0.5rem;
+  font-size: 0.82rem;
+  color: #43544a;
+}
+
+.bed-dots {
+  display: grid;
+  gap: 0.3rem;
+  justify-items: center;
+}
+
+.bed-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.rotation-suggestions {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.rotation-suggestions ul {
+  margin: 0.35rem 0 0;
+  padding-inline-start: 1.2rem;
+}
