@@ -249,8 +249,14 @@ list.addEventListener("click", (e) => {
   nextFocus.focus();
 });
 
+const initialWalkthroughDate = todayISO();
+
 function hasData() {
-  return Boolean(byId("home-name").value.trim() || list.childElementCount > 0);
+  return Boolean(
+    byId("home-name").value.trim() ||
+    byId("walkthrough-date").value !== initialWalkthroughDate ||
+    list.childElementCount > 0
+  );
 }
 
 byId("load-sample").addEventListener("click", () => {
@@ -301,5 +307,5 @@ byId("clear-all").addEventListener("click", () => {
 
 byId("print-binder").addEventListener("click", () => window.print());
 
-byId("walkthrough-date").value = todayISO();
+byId("walkthrough-date").value = initialWalkthroughDate;
 render();
